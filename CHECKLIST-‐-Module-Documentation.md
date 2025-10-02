@@ -2,6 +2,8 @@
 
 This module is a simple to-do list for keeping track of tasks that don't require dynamic filtering, tracking, or reminders.
 
+_[Access link](https://claw.kittentech.org/service/checklist)_
+
 # Features
 
 **Multiple Checklists** - You can have multiple checklists, each with their own individual items.
