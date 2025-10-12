@@ -23,3 +23,13 @@ Here are some examples of how to use this feature:
 **Underline text:** `<u>Example Text</u>`
 
 **Use CSS to style text:** `<span style="color:red;">Example Text</span>`
+
+## _Basic Use_
+
+**Create a new checklist:**
+
+<img width="180" height="100" alt="image" src="https://github.com/user-attachments/assets/e2cc08c3-ae9c-477a-9f2f-49fbd9400a91" />
+<img width="300" height="100" alt="image" src="https://github.com/user-attachments/assets/ba9c1cc1-7cb9-49a0-a2c2-509a1efc04ff" />
+
+
+_Click the `Add new checklist...` button on the sidebar, click the `Edit Checklist` button, edit the checklist title text box, and click the `Save Checklist` button._
