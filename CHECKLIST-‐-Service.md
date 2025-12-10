@@ -14,6 +14,8 @@ The Checklist Service supports inline HTML for whatever formatting you desire. H
 
 **Use CSS to style text:** `<span style="color:red;">Example Text</span>`
 
+Do NOT try to add new HTML elements (such as buttons), as it can break both the UI as well as your data.
+
 ## _Panels_
 
 **Viewing Panel:**
