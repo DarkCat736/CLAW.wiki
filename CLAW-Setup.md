@@ -29,10 +29,11 @@ SET GLOBAL wait_timeout = 2;
 
 _**IMPORTANT:** You only need to run this next command if you are using the **BETA** version of CLAW!_
 
-This next command will set up the Team Projects collaboration database.
+These next commands will set up the collaboration databases.
 
 ```sql
 CREATE TABLE team_projects (id int, name text, data text, authorizedUsers text);
+CREATE TABLE assignment_tracker (id INT AUTO_INCREMENT PRIMARY KEY, owner text, permittedUsers text, data text);
 ```
 
 Enter this next command to create the account CLAW will use to access the database. In the first line, change `claw_password` to a secure password and alter line two with whatever permissions you want to allow CLAW to have on the database. By default this command would grant admin privileges to the `claw_user` account which might be a security risk.
