@@ -80,3 +80,5 @@ SERVICE_AVAILABILITY={"checklist":{"available":true},"solo_projects":{"available
 Run `node index.js` to start CLAW and then setup is complete! CLAW will now be running on `localhost:9876`.
 
 We use PM2 on the official host to run CLAW so that is something you might want to look into.
+
+_WARNING: If you host CLAW using Apache2, you may have to add to your VirtualHost configuration to allow encoded slashes in URLs (Example fix: `AllowEncodedSlashes NoDecode`). CLAW's authorization API **WILL NOT WORK** and will return 404 errors without these changes._
