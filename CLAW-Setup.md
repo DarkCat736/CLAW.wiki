@@ -24,7 +24,6 @@ Enter the root password when prompted. This should take you into the MySQL admin
 CREATE DATABASE claw;
 USE claw;
 CREATE TABLE accounts (email text, password text, name text, info text);
-SET GLOBAL wait_timeout = 2;
 ```
 
 _**IMPORTANT:** You only need to run this next command if you are using the **BETA** version of CLAW!_
