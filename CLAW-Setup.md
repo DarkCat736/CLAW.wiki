@@ -81,3 +81,5 @@ Run `node index.js` to start CLAW and then setup is complete! CLAW will now be r
 We use PM2 on the official host to run CLAW so that is something you might want to look into.
 
 _WARNING: If you host CLAW using Apache2, you may have to add to your VirtualHost configuration to allow encoded slashes in URLs (Example fix: `AllowEncodedSlashes NoDecode`). CLAW's authorization API **WILL NOT WORK** and will return 404 errors without these changes._
+
+It is **HIGHLY** recommended that before ever updating CLAW, you check this GitHub repository for an update warning on the readme. Whenever new services or features are implemented they might have required setup steps that will cause your installation to fail if you do not follow.
