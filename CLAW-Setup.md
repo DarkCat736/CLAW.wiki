@@ -1,10 +1,4 @@
-There are two versions of CLAW. The **BETA** version and the **PROD** version.
-
 **PROD** is ready for production usage and has been tested to a high enough degree that your data is almost definitely safe. It only has features that have been completely finished.
-
-**BETA** is _NOT RECOMMENDED_ for environments where it would be catastrophic to lose data. While most of the time the beta is generally stable, this branch comes with _NO GUARANTEES_, has all the features that are in development, and can generally be very buggy.
-
-The setup process for both versions of CLAW is generally the same, except the **BETA** version has more services that need to be added to the `SERVICE_AVAILABILITY` environment variable and has a slightly different database setup.
 
 ___
 
@@ -26,15 +20,6 @@ USE claw;
 CREATE TABLE accounts (email text, password text, name text, info text);
 ```
 
-_**IMPORTANT:** You only need to run this next command if you are using the **BETA** version of CLAW!_
-
-These next commands will set up the collaboration databases.
-
-```sql
-CREATE TABLE team_projects (id int, name text, data text, authorizedUsers text);
-CREATE TABLE assignment_tracker (id INT AUTO_INCREMENT PRIMARY KEY, owner text, permittedUsers text, data text);
-```
-
 Enter this next command to create the account CLAW will use to access the database. In the first line, change `claw_password` to a secure password and alter line two with whatever permissions you want to allow CLAW to have on the database. By default this command would grant admin privileges to the `claw_user` account which might be a security risk.
 
 ```sql
@@ -47,13 +32,9 @@ You can now enter `exit` to leave the MySQL admin console.
 
 ### Step Two: Setting up the CLAW repository
 
-First you need to clone the CLAW repository. This step varies on whether you want the BETA or PROD version.
+First you need to clone the CLAW repository.
 
-**_FOR PROD:_**
 `git clone --branch main --single-branch https://github.com/DarkCat736/CLAW.git`
-
-**_FOR BETA:_**
-`git clone --branch beta --single-branch https://github.com/DarkCat736/CLAW.git`
 
 _BEFORE CONTINUING MAKE SURE NODE.JS AND NPM IS INSTALLED!_
 
@@ -69,10 +50,8 @@ Now you need to create a `.env` file for CLAW.
 ```dotenv
 MYSQL_DB_USER=claw_user
 MYSQL_DB_PASSWORD=claw_password
-SERVICE_AVAILABILITY={"checklist":{"available":true},"solo_projects":{"available":true},"team_projects":{"available":true},"account":{"available":true},"assignment_tracker":{"available":true}}
+SERVICE_AVAILABILITY={"checklist":{"available":true},"account":{"available":true}}
 ```
-
-**You can change the `SERVICE_AVAILABILITY` field to just `{"checklist":{"available":true},"account":{"available":true}}` if you are using the PROD version of CLAW.**
 
 ### Step Three: Running CLAW
 
