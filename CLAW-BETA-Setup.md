@@ -17,7 +17,7 @@ Enter the root password when prompted. This should take you into the MySQL admin
 ```sql
 CREATE DATABASE claw; # You can change the name of the database, but make sure to use that name in the rest of these instructions.
 USE claw;
-CREATE TABLE accounts (email text, password text, name text, info text);
+CREATE TABLE accounts (email text, password text, name text, info json);
 CREATE TABLE team_projects (id int, name text, data text, authorizedUsers text);
 CREATE TABLE assignment_tracker (id INT AUTO_INCREMENT PRIMARY KEY, owner text, permittedUsers text, data text);
 ```
