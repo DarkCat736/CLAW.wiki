@@ -15,9 +15,10 @@ mysql -u root -p
 Enter the root password when prompted. This should take you into the MySQL admin console. These next commands will set up the database, tables, and process settings for CLAW.
 
 ```sql
-CREATE DATABASE claw;
+CREATE DATABASE claw; # You can change the name of the database, but make sure to use that name in the rest of these instructions.
 USE claw;
-CREATE TABLE accounts (email text, password text, name text, info text);
+CREATE TABLE accounts (email text, password text, name text, info json);
+CREATE TABLE team_projects (id int, name text, data text, authorizedUsers text);
 ```
 
 Enter this next command to create the account CLAW will use to access the database. In the first line, change `claw_password` to a secure password and alter line two with whatever permissions you want to allow CLAW to have on the database. By default this command would grant admin privileges to the `claw_user` account which might be a security risk.
@@ -34,7 +35,7 @@ You can now enter `exit` to leave the MySQL admin console.
 
 First you need to clone the CLAW repository.
 
-`git clone --branch main --single-branch https://github.com/DarkCat736/CLAW.git`
+`git clone https://github.com/DarkCat736/CLAW.git`
 
 _BEFORE CONTINUING MAKE SURE NODE.JS AND NPM IS INSTALLED!_
 
@@ -43,13 +44,15 @@ Next, `cd` into the CLAW directory and run `npm install`. This will retrieve all
 Now you need to create a `.env` file for CLAW.
 
 1. Create a file called .env in the root CLAW directory
-2. Three fields are required - MYSQL_DB_USER, MYSQL_DB_PASSWORD, and SERVICE_AVAILABILITY
+2. Three fields are required - MYSQL_DB_HOST, MYSQL_DB_NAME, MYSQL_DB_USER, MYSQL_DB_PASSWORD, and SERVICE_AVAILABILITY
 3. The two MySQL fields are strings, but the Service Availability field is a stringified JSON!
 4. Here is an example of a fully completed .env:
 
 ```dotenv
 MYSQL_DB_USER=claw_user
 MYSQL_DB_PASSWORD=claw_password
+MYSQL_DB_HOST=localhost
+MYSQL_DB_NAME=claw
 SERVICE_AVAILABILITY={"checklist":{"available":true},"account":{"available":true}}
 ```
 
