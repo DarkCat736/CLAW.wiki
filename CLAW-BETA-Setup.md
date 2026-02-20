@@ -45,8 +45,8 @@ Next, `cd` into the CLAW directory and run `npm install`. This will retrieve all
 Now you need to create a `.env` file for CLAW.
 
 1. Create a file called .env in the root CLAW directory
-2. Three fields are required - MYSQL_DB_HOST, MYSQL_DB_NAME, MYSQL_DB_USER, MYSQL_DB_PASSWORD, and SERVICE_AVAILABILITY
-3. The two MySQL fields are strings, but the Service Availability field is a stringified JSON!
+2. Five fields are required - MYSQL_DB_HOST, MYSQL_DB_NAME, MYSQL_DB_USER, MYSQL_DB_PASSWORD, and SERVICE_AVAILABILITY
+3. The four MySQL fields are strings, but the Service Availability field is a stringified JSON!
 4. Here is an example of a fully completed .env:
 
 ```dotenv
